@@ -1,0 +1,588 @@
+/* =========================================================
+   Knowledge Circle — 画面デザイン
+   主色：淡いブルー（信頼・落ち着き）／アクセント：山吹色（温かさ）
+   ========================================================= */
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ---------- ブランドマーク（円） ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand::before,
+.login::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  box-sizing: border-box;
+  background: radial-gradient(circle, var(--mark) 0 30%, transparent 31%);
+}
+
+/* ---------- ログイン画面 ---------- */
+.login {
+  max-width: 28rem;
+  margin: 5vh auto 4rem;
+  padding: 2.75rem 2.25rem 2rem;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--primary);
+}
+
+.login::before {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-width: 6px;
+  margin: 0 auto 1.25rem;
+}
+
+.login h1 {
+  font-size: 2rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 0 0 0.5rem;
+}
+
+.lead-en {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.button {
+  display: block;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.button:first-child {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.button:first-child .bi-en {
+  color: #dce8f6;
+}
+
+.button:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(58, 110, 165, 0.15);
+  transform: translateY(-1px);
+}
+
+.button:first-child:hover {
+  background: var(--primary-hover);
+}
+
+.notice {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #fff5dc;
+  color: #6b4a00;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.notice .bi-en {
+  color: #7d6224;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.footnote {
+  margin: 1.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- 上部バー ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.user-name {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.account a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.account a:hover {
+  color: var(--ink);
+}
+
+.loading {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- アプリ本体 ---------- */
+.page.wide {
+  max-width: 50rem;
+  padding-top: 2.5rem;
+}
+
+h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 1.125rem;
+  margin: 0 0 0.75rem;
+}
+
+.panel h2::before,
+.posts-header h2::before {
+  content: '';
+  flex: none;
+  margin-top: 0.45em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.error {
+  color: #9b1c1c;
+  background: #fdecec;
+  border: 1px solid #f5c2c2;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  white-space: pre-line;
+}
+
+.breadcrumb {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.lead-small {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow);
+}
+
+/* AI 相談：アプリの中心機能として目立たせる */
+.panel.advice {
+  background: linear-gradient(180deg, var(--primary-tint) 0, var(--surface) 9rem);
+  border: 1px solid #c9dbef;
+  border-top: 5px solid var(--primary);
+}
+
+.panel.advice h2::before {
+  margin-top: 0.35em;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border: 4px solid var(--primary);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cfd9e6;
+  border-radius: 10px;
+  background: #fbfdff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #98a1ad;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.15);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #cfd9e6;
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+button:hover {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+button.primary {
+  align-self: flex-start;
+  padding: 0.65rem 1.5rem;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(58, 110, 165, 0.25);
+}
+
+button.primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+button.primary .bi-en {
+  color: #dce8f6;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- グループ一覧 ---------- */
+.group-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+
+.group-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0.4rem 0.75rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow), inset 0 4px 0 var(--accent);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.group-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(29, 42, 58, 0.1), inset 0 4px 0 var(--accent);
+}
+
+.group-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.group-desc {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: #7a5a00;
+  white-space: nowrap;
+}
+
+/* ---------- 招待リンク ---------- */
+.invite-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.invite-link input {
+  flex: 1 1 20rem;
+  font-size: 0.8125rem;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.invite-link p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* ---------- AI の回答 ---------- */
+.advice-result {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid #c9dbef;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.advice-text,
+.post-body {
+  white-space: pre-wrap;
+  line-height: 1.85;
+}
+
+.sources {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.sources p {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.sources ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.sources li {
+  line-height: 1.7;
+}
+
+/* ---------- 共有された経験 ---------- */
+.posts-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.posts-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.posts-header h2::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search input {
+  width: 16rem;
+}
+
+.post {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow), inset 4px 0 0 var(--primary);
+}
+
+.post h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.post .muted {
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- 日英2行表示 ---------- */
+.bi {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1em;
+  vertical-align: middle;
+}
+
+.bi-en {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+h1 .bi-en {
+  font-size: 0.55em;
+  margin-top: 0.2em;
+}
+
+h1 .bi-en,
+h2 .bi-en {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+button .bi,
+.button .bi {
+  align-items: center;
+}
+
+/* ---------- スマートフォン ---------- */
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0.7rem 1rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .page.wide {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .login {
+    margin: 1rem;
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .search input {
+    width: auto;
+    flex: 1;
+  }
+}
