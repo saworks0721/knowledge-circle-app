@@ -160,3 +160,4 @@ Locally, sign-in is simulated. The Microsoft button signs you in as User A, and 
 ---
 
 *This is a personal project and is not affiliated with my employer.*
+*For security reasons, this repository was created separately from the development repository for public sharing, so it does not include the commit history.*
