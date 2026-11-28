@@ -160,3 +160,4 @@ Azure Functions (Node.js)
 ---
 
 *This is a personal project and is not affiliated with my employer.*
+*本リポジトリは、セキュリティのため、開発用リポジトリとは別に公開用として作成しました。そのため、コミット履歴は含まれていません。*
