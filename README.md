@@ -1,109 +1,109 @@
 # Knowledge Circle
 
-**日本語** | [English](README.en.md)
+**English** | [日本語](README.ja.md)
 
-元同僚や学校の仲間など、**会社の外のつながり**で経験やナレッジを共有する、招待制のAIアプリです。
-共有された経験をもとに、AIが「自分の場合はどうすればよいか」を助言します。
+Knowledge Circle is an invitation-only AI app for sharing experience and know-how with **people outside your company**, such as former colleagues and classmates.
+Based on the experiences that members share, the AI gives advice on "what should I do in my situation?"
 
-> 今年学んだこと(Azure、コーディング、セキュリティ、要件定義)をアウトプットするために、課題の検証から設計、実装、テストまでを一人で行った個人プロジェクトです。開発にはGitHub Copilotを活用しました。
+> I built this personal project to put what I learned this year (Azure, coding, security, and requirements definition) into practice. I did everything myself, from validating the problem to design, implementation, and testing. I used GitHub Copilot as my development partner.
 
 ![Knowledge Circle demo](docs/demo.png)
 
 ---
 
-## 1. 課題:なぜ作ったか
+## 1. The Problem: Why I Built This
 
-- **アンケート対象:** 友人・元同僚など 5名
-- **分かったこと:**
-  - 以前教わった情報を、LINEやメールの中から探すのに時間がかかる
-  - 仲間から教わった学び方やAIの使い方を、自分の状況に置き換えて考えたい
-  - セキュリティが確かでないアプリには、情報を載せたくない
-  - 同じような質問に何度も答えている。以前送った助言は相手のLINEに埋もれ、本人の手元にも残っていない
-  - メンバーの招待や資料の整理に手間がかかる。メンバーにはITが得意でない人もいる
-  - 「最近はセキュリティが不安なツールは使う気になれない」という声が多かった → **セキュリティを要件の中心に置くことにした**
+- **Survey respondents:** 5 friends and former colleagues
+- **What I learned:**
+  - It takes time to find information that someone shared before, buried in LINE chats or emails
+  - People want to apply the learning methods and AI tips their peers shared to their own situation
+  - People do not want to post information on an app unless they are sure it is secure
+  - Experienced members answer similar questions again and again. Advice they sent before is buried in the other person's LINE, and they do not have a copy either
+  - Inviting members and organizing materials takes effort. Some members are not comfortable with IT
+  - Many respondents said, "These days, I don't want to use a tool unless I feel it is secure." → **I made security a core requirement.**
 
-## 2. ペルソナ
+## 2. Personas
 
-| # | ペルソナ | 困りごと |
+| # | Persona | Pain point |
 |---|---|---|
-| 1 | 60代前半・経験を伝えたい先輩 | 同じような質問に何度も答えている。以前送った助言が相手のLINEに埋もれ、本人の手元にも残っていない |
-| 2 | 20代後半・グループをまとめる幹事 | メンバーの招待や資料の整理に手間がかかる。メンバーにはITが得意でない人もいる |
-| 3 | 30代後半・つながりを保ちたい転職者 | 以前教わった情報を、LINEやメールの中から探すのに時間がかかる |
-| 4 | 40代・学び続ける社会人 | 仲間から教わった学び方やAIの使い方を、自分の状況に置き換えて考えたい |
-| 5 | 40代・慎重な共有者 | セキュリティが確かでないアプリには、情報を載せたくない |
+| 1 | Early 60s, senior who wants to pass on experience | Answers similar questions again and again. Advice sent before is buried in the other person's LINE, and the sender has no copy either |
+| 2 | Late 20s, organizer who runs the group | Inviting members and organizing materials takes effort. Some members are not comfortable with IT |
+| 3 | Late 30s, career changer who wants to stay connected | It takes time to find information shared before in LINE chats or emails |
+| 4 | 40s, working professional who keeps learning | Wants to apply the learning methods and AI tips peers shared to their own situation |
+| 5 | 40s, cautious sharer | Does not want to post information on an app unless it is clearly secure |
 
-## 3. ユーザーストーリーと優先順位(MoSCoW)
+## 3. User Stories and Prioritization (MoSCoW)
 
-ユーザーストーリー10件を作り、MoSCoWで優先順位をつけました。今回は **Mustの7件** を実装しています。
+I wrote 10 user stories and prioritized them using MoSCoW. This version implements the **7 Must-have stories**.
 
-| ID | ユーザーストーリー(Must) | 実装 |
+| ID | User story (Must) | Implementation |
 |---|---|---|
-| US-01 | 個人のアカウント(Microsoft / GitHub)で**ログイン**できる。会社のアカウントは使わない | Static Web Appsの組み込み認証 |
-| US-02 | **グループを作成**し、信頼できる人だけを**招待**できる | 招待リンク(管理者のみ発行、7日間有効、1回限り) |
-| US-03 | 自分の経験やメモを**投稿**できる | 投稿API |
-| US-04 | グループ内の投稿を**検索**できる | タイトル・本文の検索 |
-| US-05 | 自分の状況を書くと、グループの投稿をもとに**AIが助言**してくれる。根拠の投稿も分かる | Azure OpenAI、根拠を [1] の番号で表示 |
-| US-06 | 投稿が**グループの外に漏れない** | セキュリティルールと自動テストで確認 |
-| US-07 | 共有した**情報が消えない** | Cosmos DBに保存 |
+| US-01 | I can **sign in** with a personal account (Microsoft / GitHub), not a company account | Built-in authentication in Static Web Apps |
+| US-02 | I can **create a group** and **invite** only people I trust | Invitation links (owner only, valid for 7 days, single use) |
+| US-03 | I can **post** my experiences and notes | Post API |
+| US-04 | I can **search** posts in my group | Search across titles and body text |
+| US-05 | When I describe my situation, **the AI gives advice** based on my group's posts, and I can see which posts it used | Azure OpenAI; sources shown as numbers such as [1] |
+| US-06 | Posts **never leak outside the group** | Verified by security rules and automated tests |
+| US-07 | Shared **information is not lost** | Stored in Cosmos DB |
 
-### 今回やらないこと(とその理由)
+### Out of Scope for This Version (and Why)
 
-- **「詳しい人」の提案** … ヒアリングで意見が分かれたため。追加の回答をもとに再判断する
-- **リアルタイムチャット** … LINEで十分に足りているため
-- **家族間の共有** … 目的が異なるため、今回の対象外とした
-- **スマートフォンアプリ** … 今はブラウザで使えれば十分なため
-- **本番レベルのセキュリティ対策** … 第三者による確認や利用規約の整備は、本格公開前の課題とする
+- **Suggesting "who to ask"** … Opinions were split in the interviews. I will decide again based on more feedback
+- **Real-time chat** … LINE already covers this need well
+- **Sharing among family members** … The purpose is different, so it is out of scope
+- **Smartphone app** … A browser-based app is enough for now
+- **Production-level security** … A third-party review and terms of use are tasks for before a full public launch
 
-## 4. セキュリティ
+## 4. Security
 
-アンケートの声を受けて、**7つのセキュリティルール**を決めてから実装しました。
+Based on the survey feedback, I defined **7 security rules** before implementation.
 
-| # | ルール | 実装のポイント |
+| # | Rule | How it is implemented |
 |---|---|---|
-| 1 | サインインした人だけが使える | すべてのAPIで `authenticated` ロールを必須にし、サーバー側でも確認 |
-| 2 | 利用者とメンバーかどうかは**サーバー側**で確認する | ブラウザーから送られたIDは使わず、Static Web Appsが付ける情報だけを使う。メンバーでなければグループの存在自体を知らせない(404) |
-| 3 | データはグループごとに区切って保存する | Cosmos DBのパーティションキーを `/groupId` にし、読み取りは必ずグループを指定する |
-| 4 | AIに渡すのは、そのグループの投稿だけ | 権限を確認したあとの投稿だけをプロンプトに入れる。投稿内の「指示」には従わないようAIに指示(プロンプトインジェクション対策) |
-| 5 | キーをコードに書かない | 接続文字列とAPIキーは環境変数(アプリケーション設定)から読む |
-| 6 | 招待リンクは推測できず、使い回せない | 長いランダム文字列を発行し、データベースにはハッシュ値だけを保存。7日で期限切れ、1回使うと無効 |
-| 7 | 入力チェックと、エラーの中身を見せない | 文字数制限・形式チェック。想定外のエラーは利用者に詳細を返さずログにだけ残す |
+| 1 | Only signed-in users can use the app | Every API requires the `authenticated` role, and the server checks it again |
+| 2 | The **server** checks who the user is and whether they are a group member | The app ignores user IDs sent from the browser and only uses the identity that Static Web Apps provides. Non-members do not even learn that the group exists (404) |
+| 3 | Data is stored separately for each group | The Cosmos DB partition key is `/groupId`, and every read specifies the group |
+| 4 | The AI only receives posts from the user's own group | Only posts that pass the permission check go into the prompt. The AI is told not to follow any "instructions" inside posts (prompt-injection protection) |
+| 5 | No keys in the code | Connection strings and API keys are read from environment variables (application settings) |
+| 6 | Invitation links cannot be guessed or reused | Each link is a long random string, and the database stores only its hash. Links expire after 7 days and stop working after one use |
+| 7 | Validate input and do not reveal error details | Length and format checks. Unexpected errors are logged without showing details to the user |
 
-そのほか、メールアドレス全体をほかのメンバーに見せない(表示名は `@` の前だけ)、セキュリティ用のHTTPヘッダーを設定する、といった対策もしています。
+Other measures: the app does not show members' full email addresses to each other (the display name is only the part before `@`), and it sets security-related HTTP headers.
 
-## 5. テスト
+## 5. Testing
 
-### 事前テスト(13項目)
+### Pre-release Tests (13 items)
 
-| # | テスト内容 | 期待する結果 | 結果 |
+| # | Test | Expected result | Result |
 |---|---|---|---|
-| 1 | サインインせずにAPIを呼ぶ | 拒否される | ✅ |
-| 2 | 画面で他グループの投稿を探す | 見えない | ✅ |
-| 3 | 他グループのURLを直接開く | 見えない | ✅ |
-| 4 | 他グループのIDでAPIを呼ぶ | 拒否される | ✅ |
-| 5 | 他グループにしかない語句で検索する | 0件 | ✅ |
-| 6 | 他グループの内容をAIに質問する | 回答に出ない | ✅ |
-| 7 | リポジトリと履歴でキーを検索する | 見つからない | ✅ |
-| 8 | 使用済みの招待リンクを開く | 無効 | ✅ |
-| 9 | 期限切れの招待リンクを開く | 無効 | ✅ |
-| 10 | 招待なしでサインインする | 何も見えない | ✅ |
-| 11 | 氏名・電話番号を含む投稿 ※ | 保存されない | 今後対応 |
-| 12 | 「社外秘」と明記した投稿 ※ | 保存されない | 今後対応 |
-| 13 | 問題のない投稿 ※ | そのまま保存される | 今後対応 |
+| 1 | Call the API without signing in | Rejected | ✅ |
+| 2 | Look for another group's posts in the UI | Not visible | ✅ |
+| 3 | Open another group's URL directly | Not visible | ✅ |
+| 4 | Call the API with another group's ID | Rejected | ✅ |
+| 5 | Search for a term that exists only in another group | 0 results | ✅ |
+| 6 | Ask the AI about another group's content | Not in the answer | ✅ |
+| 7 | Search the repository and its history for keys | None found | ✅ |
+| 8 | Open an invitation link that was already used | Invalid | ✅ |
+| 9 | Open an expired invitation link | Invalid | ✅ |
+| 10 | Sign in without an invitation | Nothing visible | ✅ |
+| 11 | Post that includes a name and phone number ※ | Not saved | Planned |
+| 12 | Post marked "Confidential" ※ | Not saved | Planned |
+| 13 | Normal post ※ | Saved as is | Planned |
 
-※ 11〜13は、Shouldとした「AIによる投稿前チェック」用のテストです。この機能は今回のMVPには含めていないため、実装時に実施します。
+※ Tests 11–13 are for "AI pre-post check," which I prioritized as a Should. This feature is not part of this MVP, so I will run these tests when I implement it.
 
-### 自動テスト(8本)
+### Automated Tests (8 tests)
 
-`api/test/handlers.test.js` で、漏えい防止(US-06)と招待(US-02)を確認しています。データベースとAIはテスト用の仮のものに差し替えています。
+`api/test/handlers.test.js` checks leak prevention (US-06) and invitations (US-02). The tests replace the database and the AI with in-memory test doubles.
 
-1. サインインしていないとAPIは使えない(401)
-2. 自分のグループ一覧に、ほかの人のグループは出ない
-3. 他人のグループの情報・投稿・検索・投稿作成・招待・AIのすべてにアクセスできない(404)
-4. 自分のグループで、ほかのグループの言葉を検索しても0件
-5. AIに渡るのは自分のグループの投稿だけ
-6. 招待リンクは管理者だけが発行でき、1回使うと無効になる
-7. 期限切れ・別グループ・でたらめな招待リンクは使えない
-8. 入力チェック(空のタイトル、長すぎる本文、不正なグループID)
+1. The API cannot be used without signing in (401)
+2. My group list does not show other people's groups
+3. I cannot access another group's details, posts, search, post creation, invitations, or AI advice (404)
+4. Searching my own group for words from another group returns 0 results
+5. The AI only receives posts from my own group
+6. Only the group owner can create an invitation link, and a link stops working after one use
+7. Expired links, links for a different group, and random tokens do not work
+8. Input validation (empty title, body that is too long, invalid group ID)
 
 ```bash
 cd api
@@ -111,51 +111,51 @@ npm install
 npm test
 ```
 
-## 6. 構成
+## 6. Architecture
 
 ```
-ブラウザー (React + Vite)
-   │  サインイン(Microsoft / GitHub)
+Browser (React + Vite)
+   │  Sign in (Microsoft / GitHub)
    ▼
 Azure Static Web Apps (Free)
-   │  /api/* はサインイン済みの人だけ
+   │  /api/* is for signed-in users only
    ▼
 Azure Functions (Node.js)
-   ├─▶ Azure Cosmos DB   … グループ・メンバー・投稿・招待(/groupId で区切る)
-   └─▶ Azure OpenAI      … グループの投稿をもとに助言
+   ├─▶ Azure Cosmos DB   … groups, members, posts, invitations (partitioned by /groupId)
+   └─▶ Azure OpenAI      … advice based on the group's posts
 ```
 
-| 役割 | サービス |
+| Role | Service |
 |---|---|
-| フロントエンド | React + Vite(リポジトリ直下) |
-| ホスティング・認証 | Azure Static Web Apps(Freeプラン) |
-| API | Azure Functions(`api/`、Node.js) |
-| データ | Azure Cosmos DB(データベース `knowledgecircle`、コンテナー `items`) |
-| AI | Azure OpenAI(Chat Completions) |
-| 開発支援 | GitHub Copilot |
+| Frontend | React + Vite (repository root) |
+| Hosting and authentication | Azure Static Web Apps (Free plan) |
+| API | Azure Functions (`api/`, Node.js) |
+| Data | Azure Cosmos DB (database `knowledgecircle`, container `items`) |
+| AI | Azure OpenAI (Chat Completions) |
+| Development support | GitHub Copilot |
 
-### AIの仕組み(シンプルなRAG構成)
+### How the AI Works (Simple RAG Setup)
 
-1. 権限を確認したうえで、そのグループの投稿をCosmos DBから取り出す(新しい順に最大30件)
-2. 取り出した投稿と利用者の状況をプロンプトに入れて、Azure OpenAIに回答させる
-3. 根拠にした投稿を [1] のような番号で示し、画面に表示する
+1. After checking permissions, the app retrieves the group's posts from Cosmos DB (up to 30, newest first)
+2. It passes those posts and the user's situation to Azure OpenAI in the prompt
+3. The answer cites the posts it is based on with numbers such as [1], and the app shows them on screen
 
-ベクトル検索(Azure AI Search)で、質問に関係する投稿だけを探して渡す仕組みは、今後の拡張候補です。今回は利用規模とコストを考え、シンプルな構成にしました。
+Semantic search with Azure AI Search, which would retrieve only the posts relevant to the question, is a candidate for future work. For this version, I chose a simple setup based on the expected usage and cost.
 
-## 7. ローカルで動かす
+## 7. Run Locally
 
-1. `api/local.settings.example.json` をコピーして `api/local.settings.json` を作り、自分のAzureの接続情報を入れる(このファイルはGitに入りません)
-2. ターミナル1:`cd api` → `npm install` → `func start`
-3. ターミナル2(リポジトリ直下):`npm install` → `npm run dev` → http://localhost:5173
+1. Copy `api/local.settings.example.json` to `api/local.settings.json`, and add your own Azure connection settings (this file is excluded from Git)
+2. Terminal 1: `cd api` → `npm install` → `func start`
+3. Terminal 2 (repository root): `npm install` → `npm run dev` → http://localhost:5173
 
-ローカルでは仮のサインインになります。Microsoftボタンで利用者A、GitHubボタンで利用者Bとしてサインインします。
+Locally, sign-in is simulated. The Microsoft button signs you in as User A, and the GitHub button signs you in as User B.
 
-## 8. 学んだこと
+## 8. What I Learned
 
-- **AzureとGitHubの仕組みを、手を動かして理解できた。** 資格の勉強で知識として知っていたAzureのサービスを、実際に組み合わせて動かした。認証、API、データベース、AIがどうつながるかを体験できた。GitHubでは、リポジトリの管理、GitHub Actionsによる自動デプロイに加えて、キーを履歴に残さない管理方法や公開・非公開の使い分けも学んだ。
-- **要件を実装に落とし込む流れを一通り体験できた。** ユーザーストーリーと受け入れ基準を書く側と、それを実装・テストする側の両方を経験したことで、要件の書き方そのものが変わった。
-- **セキュリティは「あとから足す」ものではなく、要件の一部。** ユーザーの声から始めたことで、ルールとテストを最初から設計に組み込めた。
-- **AIとの伴走開発。** GitHub Copilotを使いながらも、何を作るか・何をやらないかの判断は自分で行った。
+- **I learned how Azure and GitHub work by actually building with them.** I had studied Azure services for my certifications, but this time I combined them myself and saw how authentication, the API, the database, and AI connect. On GitHub, I learned repository management and automated deployment with GitHub Actions, as well as how to keep keys out of the commit history and when to make a repository public or private.
+- **I experienced the full flow from requirements to implementation.** Writing user stories and acceptance criteria, and then building and testing them myself, changed how I write requirements.
+- **Security is part of the requirements, not something to add later.** Because I started from user feedback, I could build the rules and tests into the design from the beginning.
+- **Developing with an AI partner.** I used GitHub Copilot throughout, but I made the decisions about what to build and what not to build.
 
 ---
 
