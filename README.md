@@ -134,6 +134,14 @@ Azure Functions (Node.js)
 | AI | Azure OpenAI(Chat Completions) |
 | 開発支援 | GitHub Copilot |
 
+### AIの仕組み(シンプルなRAG構成)
+
+1. 権限を確認したうえで、そのグループの投稿をCosmos DBから取り出す(新しい順に最大30件)
+2. 取り出した投稿と利用者の状況をプロンプトに入れて、Azure OpenAIに回答させる
+3. 根拠にした投稿を [1] のような番号で示し、画面に表示する
+
+ベクトル検索(Azure AI Search)で、質問に関係する投稿だけを探して渡す仕組みは、今後の拡張候補です。今回は利用規模とコストを考え、シンプルな構成にしました。
+
 ## 7. ローカルで動かす
 
 1. `api/local.settings.example.json` をコピーして `api/local.settings.json` を作り、自分のAzureの接続情報を入れる(このファイルはGitに入りません)

@@ -134,6 +134,14 @@ Azure Functions (Node.js)
 | AI | Azure OpenAI (Chat Completions) |
 | Development support | GitHub Copilot |
 
+### How the AI Works (Simple RAG Setup)
+
+1. After checking permissions, the app retrieves the group's posts from Cosmos DB (up to 30, newest first)
+2. It passes those posts and the user's situation to Azure OpenAI in the prompt
+3. The answer cites the posts it is based on with numbers such as [1], and the app shows them on screen
+
+Semantic search with Azure AI Search, which would retrieve only the posts relevant to the question, is a candidate for future work. For this version, I chose a simple setup based on the expected usage and cost.
+
 ## 7. Run Locally
 
 1. Copy `api/local.settings.example.json` to `api/local.settings.json`, and add your own Azure connection settings (this file is excluded from Git)
